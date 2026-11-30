@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizador de Estudos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">OE</span>
+      <div>
+        <h1>Organizador de Estudos</h1>
+        <p class="tagline">Disciplinas, provas e a nota que você precisa para passar.</p>
+      </div>
+    </div>
+    <div id="user-bar" class="user-bar hidden">
+      <span id="user-name"></span>
+      <button id="logout-btn" class="btn btn-ghost">Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="auth-section" class="panel auth-panel">
+      <div class="auth-tabs">
+        <button class="tab active" data-tab="login">Entrar</button>
+        <button class="tab" data-tab="register">Criar conta</button>
+      </div>
+
+      <form id="login-form" class="form">
+        <label>Email
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>Senha
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+      </form>
+
+      <form id="register-form" class="form hidden">
+        <label>Nome
+          <input type="text" name="name" required maxlength="100">
+        </label>
+        <label>Email
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>Senha
+          <input type="password" name="password" required minlength="6" autocomplete="new-password">
+        </label>
+        <button type="submit" class="btn btn-primary">Criar conta</button>
+      </form>
+      <p id="auth-msg" class="msg"></p>
+    </section>
+
+    <section id="app-section" class="hidden">
+      <div class="layout">
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>Disciplinas</h2>
+            <button id="new-discipline-btn" class="btn btn-small">+ Nova</button>
+          </div>
+
+          <form id="discipline-form" class="form compact hidden">
+            <input type="hidden" name="id">
+            <label>Nome
+              <input type="text" name="name" required maxlength="120" placeholder="Ex.: Cálculo I">
+            </label>
+            <label>Média para passar
+              <input type="number" name="passing_grade" min="0" max="10" step="0.1" value="6.0" required>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-small">Salvar</button>
+              <button type="button" id="cancel-discipline-btn" class="btn btn-ghost btn-small">Cancelar</button>
+            </div>
+          </form>
+
+          <div id="disciplines-list" class="disciplines-list"></div>
+        </aside>
+
+        <section class="panel detail-panel">
+          <div id="empty-detail" class="empty-state">
+            <h3>Selecione uma disciplina</h3>
+            <p>Cadastre disciplinas e avaliações para ver sua média atual e a nota necessária para passar.</p>
+          </div>
+
+          <div id="discipline-detail" class="hidden">
+            <div class="detail-head">
+              <div>
+                <p class="eyebrow">Disciplina</p>
+                <h2 id="detail-name"></h2>
+              </div>
+              <div class="detail-actions">
+                <button id="edit-discipline-btn" class="btn btn-ghost btn-small">Editar</button>
+                <button id="delete-discipline-btn" class="btn btn-danger btn-small">Excluir</button>
+              </div>
+            </div>
+
+            <div class="stats" id="detail-stats"></div>
+
+            <div class="panel-subhead">
+              <h3>Avaliações</h3>
+            </div>
+
+            <form id="assessment-form" class="form assessment-form">
+              <input type="hidden" name="id">
+              <label>Título
+                <input type="text" name="title" required maxlength="120" placeholder="Prova 1">
+              </label>
+              <label>Data
+                <input type="date" name="exam_date" required>
+              </label>
+              <label>Peso (%)
+                <input type="number" name="weight" min="0.1" max="100" step="0.1" required>
+              </label>
+              <label>Nota (0-10)
+                <input type="number" name="score" min="0" max="10" step="0.1" placeholder="Em branco = pendente">
+              </label>
+              <div class="form-actions assessment-actions">
+                <button type="submit" class="btn btn-primary btn-small" id="assessment-submit">Adicionar</button>
+                <button type="button" id="cancel-assessment-btn" class="btn btn-ghost btn-small hidden">Cancelar</button>
+              </div>
+            </form>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Avaliação</th>
+                    <th>Data</th>
+                    <th>Peso</th>
+                    <th>Nota</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="assessments-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
