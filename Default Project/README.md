@@ -2,8 +2,6 @@
 
 Sistema web para organizar disciplinas, avaliações e notas, com autenticação por usuário. Para cada disciplina, o sistema calcula a média atual e a **nota necessária nas avaliações restantes** para atingir a média de aprovação.
 
-> **Deploy (Render):** adicione aqui o link do deploy quando publicar, por exemplo: `https://seu-app.onrender.com`
-
 ## Funcionalidades
 
 - **Autenticação**: cadastro, login (JWT) e sessão por usuário.
